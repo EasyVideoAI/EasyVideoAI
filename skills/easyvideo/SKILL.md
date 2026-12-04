@@ -7,7 +7,7 @@ description: 用 EasyVideo 把视频做成网页（film.html + window.film）。
 
 ## 先看环境
 
-Node 22.18+，PATH 上有 ffmpeg 5.0+（Windows 上缺了会由 CLI 自动装到 `%LOCALAPPDATA%\EasyVideo`），首次运行会下载 headless Chromium（约 100 MB，只下一次）。包里不含 Node、Chromium、ffmpeg 的可执行文件。
+Node 22.2+，PATH 上有 ffmpeg 5.0+（Windows 上缺了会由 CLI 自动装到 `%LOCALAPPDATA%\EasyVideo`），首次运行会下载 headless Chromium（约 100 MB，只下一次）。包里不含 Node、Chromium、ffmpeg 的可执行文件。
 
 ## 安装 CLI
 
@@ -38,5 +38,5 @@ easyvideo
 
 ## 不要做
 
-* 不要在同一个工程上同时跑两个 `render` / `look`，它们会抢 `.film/`。
-* 不要删 `.film/`；改完页面要重渲，就用 `--fresh` 或换一个 `--out`。
+* 不要在同一个工程上同时跑两个 `render` / `look`，它们会抢项目的 `.openfilm/`（Studio 的缓存、历史都放这里）。
+* 不要删 `.openfilm/`；渲染中断了不要紧，用同样的参数再跑一次 `render` 会自动续上，只画没画完的部分。
